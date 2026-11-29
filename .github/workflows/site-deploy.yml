@@ -13,6 +13,9 @@ on:
   pull_request:
     paths:
       - '.github/workflows/site-deploy.yml'
+      # "build" is a required check, so a pull request that changes only the
+      # Renovate config must run it too, or it can never merge.
+      - 'renovate.json'
       - 'wrangler.jsonc'
       - 'public/**'
       - 'test/**'
