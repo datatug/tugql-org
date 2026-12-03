@@ -37,6 +37,11 @@ The specification repository is licensed under the [Apache License, Version 2.0]
 
 - [Go library](https://github.com/dal-go/dalgo/tree/main/tugql): Parse, validate, resolve, format, and execute TugQL queries.
 
+## Proposed extensions (in development, not released)
+
+- [Pipes](https://tugql.org/docs/pipes/): Proposed TugQL extension mechanism. A query declares pipes by alias in a `pipes (` header block and sends the rows of a complete, closed query through them after a bar (`|`). Not part of the published specification; the syntax may change. A query that uses pipes runs only where a host supplies a pipe runner.
+- [OpenFlange](https://openflange.org/): The open standard that defines pipes: named, versioned units of work with a declared contract.
+
 ## Optional
 
 - [DataTug](https://datatug.app): Product whose query-contract work around TugQL and TugQT is ongoing.
