@@ -13,6 +13,7 @@
     "scope": "Alcance",
     "stack": "Stack",
     "implementations": "Implementaciones",
+    "pipes": "Pipes",
     "star": "Star"
   },
   "hero": {
@@ -163,6 +164,35 @@
         "url": "https://github.com/dal-go/dalgo/tree/main/tugql"
       }
     ]
+  },
+  "pipes": {
+    "eyebrow": "07 — pipes",
+    "status": "Propuesta · en desarrollo",
+    "title": "Un lenguaje de consultas no puede hacerlo todo — ni debería.",
+    "kicker": "Estadística en R, enmascarar un correo, llamar a un modelo: hasta ahora eso significaba exportar filas y escribir código de pegamento. Un pipe hace ese trabajo dentro de la consulta.",
+    "inLabel": "Filas en la base de datos",
+    "queryLabel": "La consulta",
+    "outLabel": "Filas devueltas",
+    "codeSampleAria": "Una consulta TugQL que envía sus filas a través de dos pipes",
+    "rule": "Todo lo que está dentro de los paréntesis se delega a la base de datos como siempre. Todo lo que sigue a la barra vertical ve la salida del pipe, y el esquema de salida que este declara define las columnas.",
+    "cards": [
+      {
+        "title": "TugQL sigue siendo pequeño",
+        "body": "Sin un zoológico de funciones integradas. El lenguaje conserva su núcleo portable; todo lo demás es un pipe."
+      },
+      {
+        "title": "Nombre, versión y contrato",
+        "body": "Cada extensión es un pipe con nombre, fijado por versión e integridad, con un contrato declarado para sus entradas, salidas y parámetros."
+      },
+      {
+        "title": "Un pipe, muchos usos",
+        "body": "El mismo pipe se ejecuta desde una consulta, la línea de comandos, HTTP o un pipeline visual. No lo reescribes para cada herramienta."
+      }
+    ],
+    "noteTitle": "Extensión propuesta, no publicada.",
+    "noteText": "Los pipes están en desarrollo y la sintaxis puede cambiar. Una consulta que usa pipes solo se ejecuta donde un host aporta un ejecutor de pipes; en cualquier otro lugar se rechaza.",
+    "ctaOpenFlange": "Los pipes son un estándar abierto: OpenFlange",
+    "ctaDataTug": "DataTug: el primer host, en desarrollo"
   },
   "datatug": {
     "eyebrow": "Uso en desarrollo de productos",

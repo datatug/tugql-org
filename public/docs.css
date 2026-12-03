@@ -5,8 +5,9 @@
 .docs-page p, .docs-page li { font-size: 17px; line-height: 1.65; }
 .docs-page pre { overflow-x: auto; padding: 20px; border-radius: 10px; background: #0d1117; color: #f0f6fc; font-size: 15px; line-height: 1.6; }
 .docs-page code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.docs-page p code { padding: 2px 4px; background: #eaeef2; color: #24292f; border-radius: 4px; }
+.docs-page p code, .docs-page li code { padding: 2px 4px; background: #eaeef2; color: #24292f; border-radius: 4px; }
 .docs-intro { font-size: 20px !important; }
 .docs-list { padding-left: 24px; }
 .docs-list li { margin: 20px 0; }
 .docs-list p { margin: 4px 0 0; }
+.docs-status { padding: 12px 16px; background: #fff8c5; border: 1px solid #9a6700; border-radius: 8px; }

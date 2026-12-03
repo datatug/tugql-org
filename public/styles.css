@@ -199,6 +199,12 @@ code, pre, kbd { font-family: var(--f-mono); }
   .AppHeader-actions { margin-left: auto; }
   .AppHeader-context-item { font-size: 13px; }
 }
+/* The homepage's eight-item nav needs up to 1120px in the longest locale;
+   below that it would push the page wider than the viewport. */
+@media (max-width: 1139px) {
+  .AppHeader-nav-wide { display: none; }
+  .AppHeader-nav-wide + .AppHeader-actions { margin-left: auto; }
+}
 @media (max-width: 520px) {
   .AppHeader-context { display: none; }
 }
@@ -919,3 +925,51 @@ code, pre, kbd { font-family: var(--f-mono); }
 .tech-stack-page section p{max-width:70ch;line-height:1.7;margin:0}
 .tech-stack-page .btn{margin-top:1.5rem}
 .tech-stack-languages{line-height:1.8;max-width:48rem}
+
+/* ============================================================
+   PIPES (proposed extension): rows in, query, rows out
+   ============================================================ */
+.status-pill {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--attention-fg);
+  padding: 4px 10px;
+  border: 1px solid var(--attention-fg);
+  border-radius: 2em;
+  background: var(--attention-subtle);
+  margin: 0 0 16px 4px;
+}
+.pipes-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1011px) {
+  .pipes-demo { grid-template-columns: 1fr; }
+}
+.pipes-step { min-width: 0; }
+.pipes-step caption {
+  caption-side: top;
+  text-align: left;
+  padding: 10px 12px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--fg-muted);
+  background: var(--canvas-subtle);
+}
+.pipes-step .tugql-table th:first-child, .pipes-step .tugql-table td:first-child { border-left: 0; }
+.pipes-step .tugql-table th:last-child, .pipes-step .tugql-table td:last-child { border-right: 0; }
+.pipes-step .tugql-table tr:last-child td { border-bottom: 0; }
+.pipes-row-skipped td, .pipes-row-skipped code { color: var(--fg-subtle); }
+.pipes-rule {
+  margin: 24px 0 40px;
+  max-width: 72ch;
+  font-size: 16px;
+  color: var(--fg-muted);
+}
+.pipes-status { margin-top: 24px; max-width: 880px; }
+.pipes-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.pipes-cta .btn { height: auto; min-height: 32px; }

@@ -13,6 +13,7 @@
     "scope": "Umfang",
     "stack": "Stack",
     "implementations": "Implementierungen",
+    "pipes": "Pipes",
     "star": "Star"
   },
   "hero": {
@@ -163,6 +164,35 @@
         "url": "https://github.com/dal-go/dalgo/tree/main/tugql"
       }
     ]
+  },
+  "pipes": {
+    "eyebrow": "07 — pipes",
+    "status": "Vorschlag · in Entwicklung",
+    "title": "Eine Abfragesprache kann nicht alles — und sollte es auch nicht.",
+    "kicker": "Statistik in R, eine E-Mail-Adresse maskieren, ein Modell aufrufen: Bisher hieß das, Zeilen zu exportieren und Glue-Code zu schreiben. Eine Pipe erledigt das direkt in der Abfrage.",
+    "inLabel": "Zeilen in der Datenbank",
+    "queryLabel": "Die Abfrage",
+    "outLabel": "Zurückgegebene Zeilen",
+    "codeSampleAria": "Eine TugQL-Abfrage, die ihre Zeilen durch zwei Pipes schickt",
+    "rule": "Alles innerhalb der Klammern wird wie gewohnt an die Datenbank weitergereicht. Alles nach dem senkrechten Strich sieht die Ausgabe der Pipe, und deren deklariertes Ausgabeschema bestimmt die Spalten.",
+    "cards": [
+      {
+        "title": "TugQL bleibt klein",
+        "body": "Kein Zoo eingebauter Funktionen. Die Sprache behält ihren portablen Kern; alles darüber hinaus ist eine Pipe."
+      },
+      {
+        "title": "Name, Version, Vertrag",
+        "body": "Jede Erweiterung ist eine benannte Pipe, per Version und Integritätsprüfung fixiert, mit einem deklarierten Vertrag für Eingaben, Ausgaben und Parameter."
+      },
+      {
+        "title": "Eine Pipe, viele Aufrufer",
+        "body": "Dieselbe Pipe läuft aus einer Abfrage, von der Kommandozeile, über HTTP oder in einer visuellen Pipeline. Sie schreiben sie nicht für jedes Werkzeug neu."
+      }
+    ],
+    "noteTitle": "Vorgeschlagene Erweiterung, nicht veröffentlicht.",
+    "noteText": "Pipes sind in Entwicklung, und die Syntax kann sich ändern. Eine Abfrage mit Pipes läuft nur dort, wo ein Host einen Pipe-Runner bereitstellt; überall sonst wird sie abgewiesen.",
+    "ctaOpenFlange": "Pipes sind ein offener Standard: OpenFlange",
+    "ctaDataTug": "DataTug: der erste Host, in Entwicklung"
   },
   "datatug": {
     "eyebrow": "Einsatz in der Produktentwicklung",

@@ -68,13 +68,14 @@
       </a>
     </nav>
 
-    <nav class="AppHeader-nav" aria-label="Primary">
+    <nav class="AppHeader-nav AppHeader-nav-wide" aria-label="Primary">
       <a href="#why">Por que</a>
       <a href="#example">Exemplo</a>
       <a href="#mapping">Mapeamento</a>
       <a href="#scope">Escopo</a>
       <a href="#stack">Stack</a>
       <a href="#implementations">Implementações</a>
+      <a href="#pipes">Pipes</a>
     </nav>
 
     <div class="AppHeader-actions">
@@ -423,6 +424,96 @@
         <span class="adapter-meta">github.com/dal-go/dalgo-js</span>
       </a></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============================ PIPES (proposed extension) ============================ -->
+<section class="section" id="pipes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">07 — pipes</span>
+      <span class="status-pill">Proposta · em desenvolvimento</span>
+      <h2 class="section-title">Uma linguagem de consulta não consegue fazer tudo — e nem deveria.</h2>
+      <p class="section-kicker">Estatística em R, mascarar um e-mail, chamar um modelo: até agora isso significava exportar linhas e escrever código de cola. Um pipe faz esse trabalho dentro da consulta.</p>
+    </div>
+
+    <div class="pipes-demo">
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>Linhas no banco de dados</caption>
+            <thead><tr><th scope="col">Country</th><th scope="col">Email</th></tr></thead>
+            <tbody>
+            <tr><td>IE</td><td><code>Alice@Example.COM</code></td></tr>
+            <tr><td>IE</td><td><code>BRIAN@example.com</code></td></tr>
+            <tr class="pipes-row-skipped"><td>US</td><td><code>carol@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="codeblock" role="figure" aria-label="Uma consulta TugQL que envia suas linhas por dois pipes">
+          <div class="codeblock-head">
+            <span class="codeblock-dot" style="background:#ff5f57"></span>
+            <span class="codeblock-dot" style="background:#febc2e"></span>
+            <span class="codeblock-dot" style="background:#28c840"></span>
+            <span class="codeblock-name">masked-emails.tugql</span>
+            <span class="codeblock-lang">TugQL</span>
+          </div>
+<pre><code><span class="pl-k">pipes</span> (
+  lower = <span class="pl-s">&#39;openflange/lowercase@^0.1&#39;</span>
+  mask  = <span class="pl-s">&#39;openflange/mask-email@^0.1&#39;</span>
+)
+<span class="pl-k">with</span> Masked <span class="pl-k">as</span> (
+  <span class="pl-k">from</span> Customers <span class="pl-k">as</span> c
+  <span class="pl-k">where</span> c.Country = <span class="pl-s">&#39;IE&#39;</span>
+  <span class="pl-k">select</span> c.Email
+) | lower | mask
+<span class="pl-k">from</span> Masked <span class="pl-k">as</span> m
+<span class="pl-k">select</span> m.email</code></pre>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>Linhas retornadas</caption>
+            <thead><tr><th scope="col">email</th></tr></thead>
+            <tbody>
+            <tr><td><code>a***e@example.com</code></td></tr>
+            <tr><td><code>b***n@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="pipes-rule">Tudo o que está dentro dos parênteses é delegado ao banco de dados, como sempre. Tudo o que vem depois da barra vertical enxerga a saída do pipe, e o esquema de saída que ele declara define as colunas.</p>
+
+    <div class="why-grid">
+      <div class="Box why-card">
+        <h3>TugQL continua pequeno</h3>
+        <p>Sem um zoológico de funções embutidas. A linguagem mantém seu núcleo portátil; todo o resto é um pipe.</p>
+      </div>
+      <div class="Box why-card">
+        <h3>Nome, versão e contrato</h3>
+        <p>Cada extensão é um pipe nomeado, fixado por versão e integridade, com um contrato declarado para entradas, saídas e parâmetros.</p>
+      </div>
+      <div class="Box why-card">
+        <h3>Um pipe, muitos usos</h3>
+        <p>O mesmo pipe roda a partir de uma consulta, da linha de comando, de HTTP ou de um pipeline visual. Você não o reescreve para cada ferramenta.</p>
+      </div>
+    </div>
+
+    <div class="Flash pipes-status" role="note">
+      <svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0M9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>
+      <span><strong>Extensão proposta, ainda não lançada.</strong> Os pipes estão em desenvolvimento e a sintaxe pode mudar. Uma consulta que usa pipes só roda onde um host fornece um executor de pipes; em qualquer outro lugar ela é recusada.</span>
+    </div>
+
+    <div class="pipes-cta">
+      <a class="btn btn-primary" href="https://openflange.org/" rel="noopener">Pipes são um padrão aberto: OpenFlange</a>
+      <a class="btn btn-default" href="https://datatug.app" rel="noopener">DataTug: o primeiro host, em desenvolvimento</a>
+    </div>
   </div>
 </section>
 

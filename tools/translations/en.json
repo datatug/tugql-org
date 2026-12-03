@@ -13,6 +13,7 @@
     "scope": "Scope",
     "stack": "Stack",
     "implementations": "Implementations",
+    "pipes": "Pipes",
     "star": "Star"
   },
   "hero": {
@@ -163,6 +164,35 @@
         "url": "https://github.com/dal-go/dalgo/tree/main/tugql"
       }
     ]
+  },
+  "pipes": {
+    "eyebrow": "07 — pipes",
+    "status": "Proposed · in development",
+    "title": "A query language can't do everything — and shouldn't.",
+    "kicker": "Statistics in R, masking an email, calling a model: until now that meant exporting rows and writing glue. A pipe does that work inside the query.",
+    "inLabel": "Rows in the database",
+    "queryLabel": "The query",
+    "outLabel": "Rows returned",
+    "codeSampleAria": "A TugQL query that sends its rows through two pipes",
+    "rule": "Everything inside the parentheses is pushed down to the database as usual. Everything after the bar sees the pipe's output, and the pipe's declared output schema becomes the columns.",
+    "cards": [
+      {
+        "title": "TugQL stays small",
+        "body": "No built-in function zoo. The language keeps its portable core; anything beyond it is a pipe."
+      },
+      {
+        "title": "A name, a version, a contract",
+        "body": "Every extension is a named pipe, pinned by version and integrity, with a declared contract for its inputs, outputs and parameters."
+      },
+      {
+        "title": "One pipe, many callers",
+        "body": "The same pipe runs from a query, the command line, HTTP or a visual pipeline. You do not rewrite it for each tool."
+      }
+    ],
+    "noteTitle": "Proposed extension, not released.",
+    "noteText": "Pipes are in development and the syntax may change. A query that uses pipes runs only where a host supplies a pipe runner; everywhere else it is refused.",
+    "ctaOpenFlange": "Pipes are an open standard: OpenFlange",
+    "ctaDataTug": "DataTug: the first host, in development"
   },
   "datatug": {
     "eyebrow": "Used in product development",

@@ -68,13 +68,14 @@
       </a>
     </nav>
 
-    <nav class="AppHeader-nav" aria-label="Primary">
+    <nav class="AppHeader-nav AppHeader-nav-wide" aria-label="Primary">
       <a href="#why">Neden TugQL</a>
       <a href="#example">Örnek</a>
       <a href="#mapping">Eşleme</a>
       <a href="#scope">Kapsam</a>
       <a href="#stack">Teknoloji Yığını</a>
       <a href="#implementations">Uygulamalar</a>
+      <a href="#pipes">Pipe'lar</a>
     </nav>
 
     <div class="AppHeader-actions">
@@ -423,6 +424,96 @@
         <span class="adapter-meta">github.com/dal-go/dalgo-js</span>
       </a></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============================ PIPES (proposed extension) ============================ -->
+<section class="section" id="pipes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">07 — pipe'lar</span>
+      <span class="status-pill">Öneri · geliştiriliyor</span>
+      <h2 class="section-title">Bir sorgu dili her şeyi yapamaz — yapmamalı da.</h2>
+      <p class="section-kicker">R ile istatistik, bir e-postayı maskeleme, bir modeli çağırma: şimdiye kadar bu, satırları dışa aktarmak ve yapıştırıcı kod yazmak demekti. Bir pipe bu işi sorgunun içinde yapar.</p>
+    </div>
+
+    <div class="pipes-demo">
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>Veritabanındaki satırlar</caption>
+            <thead><tr><th scope="col">Country</th><th scope="col">Email</th></tr></thead>
+            <tbody>
+            <tr><td>IE</td><td><code>Alice@Example.COM</code></td></tr>
+            <tr><td>IE</td><td><code>BRIAN@example.com</code></td></tr>
+            <tr class="pipes-row-skipped"><td>US</td><td><code>carol@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="codeblock" role="figure" aria-label="Satırlarını iki pipe'tan geçiren bir TugQL sorgusu">
+          <div class="codeblock-head">
+            <span class="codeblock-dot" style="background:#ff5f57"></span>
+            <span class="codeblock-dot" style="background:#febc2e"></span>
+            <span class="codeblock-dot" style="background:#28c840"></span>
+            <span class="codeblock-name">masked-emails.tugql</span>
+            <span class="codeblock-lang">TugQL</span>
+          </div>
+<pre><code><span class="pl-k">pipes</span> (
+  lower = <span class="pl-s">&#39;openflange/lowercase@^0.1&#39;</span>
+  mask  = <span class="pl-s">&#39;openflange/mask-email@^0.1&#39;</span>
+)
+<span class="pl-k">with</span> Masked <span class="pl-k">as</span> (
+  <span class="pl-k">from</span> Customers <span class="pl-k">as</span> c
+  <span class="pl-k">where</span> c.Country = <span class="pl-s">&#39;IE&#39;</span>
+  <span class="pl-k">select</span> c.Email
+) | lower | mask
+<span class="pl-k">from</span> Masked <span class="pl-k">as</span> m
+<span class="pl-k">select</span> m.email</code></pre>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>Dönen satırlar</caption>
+            <thead><tr><th scope="col">email</th></tr></thead>
+            <tbody>
+            <tr><td><code>a***e@example.com</code></td></tr>
+            <tr><td><code>b***n@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="pipes-rule">Parantezlerin içindeki her şey her zamanki gibi veritabanına iletilir. Dikey çizgiden sonraki her şey pipe'ın çıktısını görür ve pipe'ın bildirdiği çıktı şeması sütunları belirler.</p>
+
+    <div class="why-grid">
+      <div class="Box why-card">
+        <h3>TugQL küçük kalır</h3>
+        <p>Yerleşik fonksiyon yığını yok. Dil taşınabilir çekirdeğini korur; bunun ötesindeki her şey bir pipe'tır.</p>
+      </div>
+      <div class="Box why-card">
+        <h3>Ad, sürüm, sözleşme</h3>
+        <p>Her uzantı; sürüm ve bütünlük ile sabitlenen, girdileri, çıktıları ve parametreleri için bildirilmiş bir sözleşmesi olan adlandırılmış bir pipe'tır.</p>
+      </div>
+      <div class="Box why-card">
+        <h3>Tek pipe, birçok çağıran</h3>
+        <p>Aynı pipe bir sorgudan, komut satırından, HTTP üzerinden veya görsel bir pipeline'dan çalışır. Her araç için yeniden yazmazsınız.</p>
+      </div>
+    </div>
+
+    <div class="Flash pipes-status" role="note">
+      <svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0M9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>
+      <span><strong>Önerilen uzantı, yayımlanmadı.</strong> Pipe'lar geliştirme aşamasındadır ve sözdizimi değişebilir. Pipe kullanan bir sorgu yalnızca bir ana sistemin pipe çalıştırıcısı sağladığı yerde çalışır; diğer her yerde reddedilir.</span>
+    </div>
+
+    <div class="pipes-cta">
+      <a class="btn btn-primary" href="https://openflange.org/" rel="noopener">Pipe'lar açık bir standarttır: OpenFlange</a>
+      <a class="btn btn-default" href="https://datatug.app" rel="noopener">DataTug: ilk ana sistem, geliştiriliyor</a>
+    </div>
   </div>
 </section>
 

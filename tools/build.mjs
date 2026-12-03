@@ -6,6 +6,7 @@ import { translations } from './translations.mjs';
 import { HERO_QUERY, highlightTugQL, tryInDataTugUrl } from './hero.mjs';
 import { renderTechStack, techStackCopy } from './tech-stack.mjs';
 import { docPages, renderDocPage, renderDocsIndex } from './docs.mjs';
+import { renderPipesSection } from './pipes.mjs';
 import { specSourcePaths } from './docs/spec.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -180,13 +181,14 @@ ${structuredData}
       </a>
     </nav>
 
-    <nav class="AppHeader-nav" aria-label="Primary">
+    <nav class="AppHeader-nav AppHeader-nav-wide" aria-label="Primary">
       <a href="#why">${t.nav.why}</a>
       <a href="#example">${t.nav.example}</a>
       <a href="#mapping">${t.nav.mapping}</a>
       <a href="#scope">${t.nav.scope}</a>
       <a href="#stack">${t.nav.stack}</a>
-      <a href="#implementations">${t.nav.implementations}</a>${lang.code === 'en' ? '\n      <a href="/docs/">Docs</a>' : ''}
+      <a href="#implementations">${t.nav.implementations}</a>
+      <a href="#pipes">${t.nav.pipes}</a>${lang.code === 'en' ? '\n      <a href="/docs/">Docs</a>' : ''}
     </nav>
 
     <div class="AppHeader-actions">
@@ -435,6 +437,8 @@ ${implCards}
     </ul>
   </div>
 </section>
+
+${renderPipesSection(lang, t)}
 
 <!-- ============================ CLOSING ============================ -->
 <section class="section section-subtle" id="datatug-development">

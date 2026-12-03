@@ -68,13 +68,14 @@
       </a>
     </nav>
 
-    <nav class="AppHeader-nav" aria-label="Primary">
+    <nav class="AppHeader-nav AppHeader-nav-wide" aria-label="Primary">
       <a href="#why">優勢</a>
       <a href="#example">範例</a>
       <a href="#mapping">對應</a>
       <a href="#scope">範圍</a>
       <a href="#stack">技術堆疊</a>
       <a href="#implementations">實作</a>
+      <a href="#pipes">管道</a>
     </nav>
 
     <div class="AppHeader-actions">
@@ -423,6 +424,96 @@
         <span class="adapter-meta">github.com/dal-go/dalgo-js</span>
       </a></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============================ PIPES (proposed extension) ============================ -->
+<section class="section" id="pipes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">07 — 管道</span>
+      <span class="status-pill">提案 · 開發中</span>
+      <h2 class="section-title">查詢語言無法包辦一切——也不應該。</h2>
+      <p class="section-kicker">用 R 做統計、遮罩電子郵件地址、呼叫模型：在此之前，這代表要匯出資料列並撰寫膠水程式碼。管道讓這些工作直接在查詢中完成。</p>
+    </div>
+
+    <div class="pipes-demo">
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>資料庫中的資料列</caption>
+            <thead><tr><th scope="col">Country</th><th scope="col">Email</th></tr></thead>
+            <tbody>
+            <tr><td>IE</td><td><code>Alice@Example.COM</code></td></tr>
+            <tr><td>IE</td><td><code>BRIAN@example.com</code></td></tr>
+            <tr class="pipes-row-skipped"><td>US</td><td><code>carol@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="codeblock" role="figure" aria-label="一則讓資料列流經兩個管道的 TugQL 查詢">
+          <div class="codeblock-head">
+            <span class="codeblock-dot" style="background:#ff5f57"></span>
+            <span class="codeblock-dot" style="background:#febc2e"></span>
+            <span class="codeblock-dot" style="background:#28c840"></span>
+            <span class="codeblock-name">masked-emails.tugql</span>
+            <span class="codeblock-lang">TugQL</span>
+          </div>
+<pre><code><span class="pl-k">pipes</span> (
+  lower = <span class="pl-s">&#39;openflange/lowercase@^0.1&#39;</span>
+  mask  = <span class="pl-s">&#39;openflange/mask-email@^0.1&#39;</span>
+)
+<span class="pl-k">with</span> Masked <span class="pl-k">as</span> (
+  <span class="pl-k">from</span> Customers <span class="pl-k">as</span> c
+  <span class="pl-k">where</span> c.Country = <span class="pl-s">&#39;IE&#39;</span>
+  <span class="pl-k">select</span> c.Email
+) | lower | mask
+<span class="pl-k">from</span> Masked <span class="pl-k">as</span> m
+<span class="pl-k">select</span> m.email</code></pre>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>回傳的資料列</caption>
+            <thead><tr><th scope="col">email</th></tr></thead>
+            <tbody>
+            <tr><td><code>a***e@example.com</code></td></tr>
+            <tr><td><code>b***n@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="pipes-rule">括號內的所有內容照常下推到資料庫執行。豎線之後的所有內容看到的是管道的輸出，管道宣告的輸出結構描述即為結果欄位。</p>
+
+    <div class="why-grid">
+      <div class="Box why-card">
+        <h3>TugQL 保持精簡</h3>
+        <p>沒有龐雜的內建函式庫。語言只保留可攜的核心，其餘一切都交給管道。</p>
+      </div>
+      <div class="Box why-card">
+        <h3>名稱、版本、契約</h3>
+        <p>每個擴充都是一個具名管道，依版本與完整性驗證鎖定，並為輸入、輸出和參數宣告了契約。</p>
+      </div>
+      <div class="Box why-card">
+        <h3>一個管道，多種呼叫方式</h3>
+        <p>同一個管道可以在查詢、命令列、HTTP 或視覺化管線中執行，無須為每種工具重寫。</p>
+      </div>
+    </div>
+
+    <div class="Flash pipes-status" role="note">
+      <svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0M9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>
+      <span><strong>提案中的擴充，尚未發布。</strong> 管道仍在開發中，語法可能變更。使用管道的查詢只能在宿主提供管道執行器的環境中執行，其他情況下會被拒絕。</span>
+    </div>
+
+    <div class="pipes-cta">
+      <a class="btn btn-primary" href="https://openflange.org/" rel="noopener">管道是一項開放標準：OpenFlange</a>
+      <a class="btn btn-default" href="https://datatug.app" rel="noopener">DataTug：首個宿主，開發中</a>
+    </div>
   </div>
 </section>
 

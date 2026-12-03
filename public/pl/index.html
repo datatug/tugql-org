@@ -68,13 +68,14 @@
       </a>
     </nav>
 
-    <nav class="AppHeader-nav" aria-label="Primary">
+    <nav class="AppHeader-nav AppHeader-nav-wide" aria-label="Primary">
       <a href="#why">Dlaczego</a>
       <a href="#example">Przykład</a>
       <a href="#mapping">Mapowanie</a>
       <a href="#scope">Zakres</a>
       <a href="#stack">Stos</a>
       <a href="#implementations">Implementacje</a>
+      <a href="#pipes">Pipe'y</a>
     </nav>
 
     <div class="AppHeader-actions">
@@ -423,6 +424,96 @@
         <span class="adapter-meta">github.com/dal-go/dalgo-js</span>
       </a></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============================ PIPES (proposed extension) ============================ -->
+<section class="section" id="pipes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">07 — pipe'y</span>
+      <span class="status-pill">Propozycja · w trakcie prac</span>
+      <h2 class="section-title">Język zapytań nie potrafi wszystkiego — i nie powinien.</h2>
+      <p class="section-kicker">Statystyka w R, maskowanie adresu e-mail, wywołanie modelu: do tej pory oznaczało to eksport wierszy i pisanie kodu sklejającego. Pipe wykonuje tę pracę wewnątrz zapytania.</p>
+    </div>
+
+    <div class="pipes-demo">
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>Wiersze w bazie danych</caption>
+            <thead><tr><th scope="col">Country</th><th scope="col">Email</th></tr></thead>
+            <tbody>
+            <tr><td>IE</td><td><code>Alice@Example.COM</code></td></tr>
+            <tr><td>IE</td><td><code>BRIAN@example.com</code></td></tr>
+            <tr class="pipes-row-skipped"><td>US</td><td><code>carol@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="codeblock" role="figure" aria-label="Zapytanie TugQL, które przepuszcza wiersze przez dwa pipe'y">
+          <div class="codeblock-head">
+            <span class="codeblock-dot" style="background:#ff5f57"></span>
+            <span class="codeblock-dot" style="background:#febc2e"></span>
+            <span class="codeblock-dot" style="background:#28c840"></span>
+            <span class="codeblock-name">masked-emails.tugql</span>
+            <span class="codeblock-lang">TugQL</span>
+          </div>
+<pre><code><span class="pl-k">pipes</span> (
+  lower = <span class="pl-s">&#39;openflange/lowercase@^0.1&#39;</span>
+  mask  = <span class="pl-s">&#39;openflange/mask-email@^0.1&#39;</span>
+)
+<span class="pl-k">with</span> Masked <span class="pl-k">as</span> (
+  <span class="pl-k">from</span> Customers <span class="pl-k">as</span> c
+  <span class="pl-k">where</span> c.Country = <span class="pl-s">&#39;IE&#39;</span>
+  <span class="pl-k">select</span> c.Email
+) | lower | mask
+<span class="pl-k">from</span> Masked <span class="pl-k">as</span> m
+<span class="pl-k">select</span> m.email</code></pre>
+        </div>
+      </div>
+
+      <div class="pipes-step">
+        <div class="tugql-table-wrap Box">
+          <table class="tugql-table">
+            <caption>Zwrócone wiersze</caption>
+            <thead><tr><th scope="col">email</th></tr></thead>
+            <tbody>
+            <tr><td><code>a***e@example.com</code></td></tr>
+            <tr><td><code>b***n@example.com</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="pipes-rule">Wszystko w nawiasach jest jak zwykle przekazywane do bazy danych. Wszystko po pionowej kresce widzi wynik pipe'a, a zadeklarowany przez niego schemat wyjścia wyznacza kolumny.</p>
+
+    <div class="why-grid">
+      <div class="Box why-card">
+        <h3>TugQL pozostaje mały</h3>
+        <p>Żadnego zoo wbudowanych funkcji. Język zachowuje przenośny rdzeń; wszystko ponad to jest pipe'em.</p>
+      </div>
+      <div class="Box why-card">
+        <h3>Nazwa, wersja, kontrakt</h3>
+        <p>Każde rozszerzenie to nazwany pipe, przypięty wersją i sumą kontrolną, z zadeklarowanym kontraktem wejść, wyjść i parametrów.</p>
+      </div>
+      <div class="Box why-card">
+        <h3>Jeden pipe, wiele zastosowań</h3>
+        <p>Ten sam pipe działa z zapytania, z wiersza poleceń, przez HTTP i w wizualnym pipelinie. Nie przepisujesz go dla każdego narzędzia.</p>
+      </div>
+    </div>
+
+    <div class="Flash pipes-status" role="note">
+      <svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0M9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>
+      <span><strong>Proponowane rozszerzenie, jeszcze niewydane.</strong> Pipe'y są w trakcie prac, a składnia może się zmienić. Zapytanie używające pipe'ów działa tylko tam, gdzie host dostarcza środowisko uruchomieniowe pipe'ów; wszędzie indziej jest odrzucane.</span>
+    </div>
+
+    <div class="pipes-cta">
+      <a class="btn btn-primary" href="https://openflange.org/" rel="noopener">Pipe'y to otwarty standard: OpenFlange</a>
+      <a class="btn btn-default" href="https://datatug.app" rel="noopener">DataTug: pierwszy host, w trakcie prac</a>
+    </div>
   </div>
 </section>
 
