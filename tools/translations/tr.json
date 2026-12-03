@@ -13,6 +13,7 @@
     "scope": "Kapsam",
     "stack": "Teknoloji Yığını",
     "implementations": "Uygulamalar",
+    "pipes": "Pipe'lar",
     "star": "Star"
   },
   "hero": {
@@ -130,6 +131,35 @@
         "url": "https://github.com/dal-go/dalgo/tree/main/tugql"
       }
     ]
+  },
+  "pipes": {
+    "eyebrow": "07 — pipe'lar",
+    "status": "Öneri · geliştiriliyor",
+    "title": "Bir sorgu dili her şeyi yapamaz — yapmamalı da.",
+    "kicker": "R ile istatistik, bir e-postayı maskeleme, bir modeli çağırma: şimdiye kadar bu, satırları dışa aktarmak ve yapıştırıcı kod yazmak demekti. Bir pipe bu işi sorgunun içinde yapar.",
+    "inLabel": "Veritabanındaki satırlar",
+    "queryLabel": "Sorgu",
+    "outLabel": "Dönen satırlar",
+    "codeSampleAria": "Satırlarını iki pipe'tan geçiren bir TugQL sorgusu",
+    "rule": "Parantezlerin içindeki her şey her zamanki gibi veritabanına iletilir. Dikey çizgiden sonraki her şey pipe'ın çıktısını görür ve pipe'ın bildirdiği çıktı şeması sütunları belirler.",
+    "cards": [
+      {
+        "title": "TugQL küçük kalır",
+        "body": "Yerleşik fonksiyon yığını yok. Dil taşınabilir çekirdeğini korur; bunun ötesindeki her şey bir pipe'tır."
+      },
+      {
+        "title": "Ad, sürüm, sözleşme",
+        "body": "Her uzantı; sürüm ve bütünlük ile sabitlenen, girdileri, çıktıları ve parametreleri için bildirilmiş bir sözleşmesi olan adlandırılmış bir pipe'tır."
+      },
+      {
+        "title": "Tek pipe, birçok çağıran",
+        "body": "Aynı pipe bir sorgudan, komut satırından, HTTP üzerinden veya görsel bir pipeline'dan çalışır. Her araç için yeniden yazmazsınız."
+      }
+    ],
+    "noteTitle": "Önerilen uzantı, yayımlanmadı.",
+    "noteText": "Pipe'lar geliştirme aşamasındadır ve sözdizimi değişebilir. Pipe kullanan bir sorgu yalnızca bir ana sistemin pipe çalıştırıcısı sağladığı yerde çalışır; diğer her yerde reddedilir.",
+    "ctaOpenFlange": "Pipe'lar açık bir standarttır: OpenFlange",
+    "ctaDataTug": "DataTug: ilk ana sistem, geliştiriliyor"
   },
   "datatug": {
     "eyebrow": "Ürün geliştirmede kullanım",

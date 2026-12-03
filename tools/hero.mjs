@@ -28,7 +28,7 @@ export function tryInDataTugUrl(query) {
   return `https://datatug.app/try#tugql=${gzipSync(Buffer.from(query, 'utf8')).toString('base64url')}`;
 }
 
-const TUGQL_KEYWORDS = new Set(['databases', 'with', 'as', 'from', 'where', 'join', 'on', 'group', 'by', 'having', 'order', 'select', 'asc', 'desc', 'and', 'or', 'not']);
+const TUGQL_KEYWORDS = new Set(['databases', 'pipes', 'with', 'as', 'from', 'where', 'join', 'on', 'group', 'by', 'having', 'order', 'select', 'asc', 'desc', 'and', 'or', 'not']);
 
 function escapeHtml(text) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');

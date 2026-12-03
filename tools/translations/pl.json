@@ -13,6 +13,7 @@
     "scope": "Zakres",
     "stack": "Stos",
     "implementations": "Implementacje",
+    "pipes": "Pipe'y",
     "star": "Star"
   },
   "hero": {
@@ -130,6 +131,35 @@
         "url": "https://github.com/dal-go/dalgo/tree/main/tugql"
       }
     ]
+  },
+  "pipes": {
+    "eyebrow": "07 — pipe'y",
+    "status": "Propozycja · w trakcie prac",
+    "title": "Język zapytań nie potrafi wszystkiego — i nie powinien.",
+    "kicker": "Statystyka w R, maskowanie adresu e-mail, wywołanie modelu: do tej pory oznaczało to eksport wierszy i pisanie kodu sklejającego. Pipe wykonuje tę pracę wewnątrz zapytania.",
+    "inLabel": "Wiersze w bazie danych",
+    "queryLabel": "Zapytanie",
+    "outLabel": "Zwrócone wiersze",
+    "codeSampleAria": "Zapytanie TugQL, które przepuszcza wiersze przez dwa pipe'y",
+    "rule": "Wszystko w nawiasach jest jak zwykle przekazywane do bazy danych. Wszystko po pionowej kresce widzi wynik pipe'a, a zadeklarowany przez niego schemat wyjścia wyznacza kolumny.",
+    "cards": [
+      {
+        "title": "TugQL pozostaje mały",
+        "body": "Żadnego zoo wbudowanych funkcji. Język zachowuje przenośny rdzeń; wszystko ponad to jest pipe'em."
+      },
+      {
+        "title": "Nazwa, wersja, kontrakt",
+        "body": "Każde rozszerzenie to nazwany pipe, przypięty wersją i sumą kontrolną, z zadeklarowanym kontraktem wejść, wyjść i parametrów."
+      },
+      {
+        "title": "Jeden pipe, wiele zastosowań",
+        "body": "Ten sam pipe działa z zapytania, z wiersza poleceń, przez HTTP i w wizualnym pipelinie. Nie przepisujesz go dla każdego narzędzia."
+      }
+    ],
+    "noteTitle": "Proponowane rozszerzenie, jeszcze niewydane.",
+    "noteText": "Pipe'y są w trakcie prac, a składnia może się zmienić. Zapytanie używające pipe'ów działa tylko tam, gdzie host dostarcza środowisko uruchomieniowe pipe'ów; wszędzie indziej jest odrzucane.",
+    "ctaOpenFlange": "Pipe'y to otwarty standard: OpenFlange",
+    "ctaDataTug": "DataTug: pierwszy host, w trakcie prac"
   },
   "datatug": {
     "eyebrow": "Wykorzystywane w rozwoju produktów",

@@ -13,6 +13,7 @@
     "scope": "Ambito",
     "stack": "Stack",
     "implementations": "Implementazioni",
+    "pipes": "Pipe",
     "star": "Star"
   },
   "hero": {
@@ -130,6 +131,35 @@
         "url": "https://github.com/dal-go/dalgo/tree/main/tugql"
       }
     ]
+  },
+  "pipes": {
+    "eyebrow": "07 — pipe",
+    "status": "Proposta · in sviluppo",
+    "title": "Un linguaggio di query non può fare tutto — e non dovrebbe.",
+    "kicker": "Statistiche in R, mascherare un'email, chiamare un modello: finora significava esportare righe e scrivere codice collante. Una pipe fa questo lavoro dentro la query.",
+    "inLabel": "Righe nel database",
+    "queryLabel": "La query",
+    "outLabel": "Righe restituite",
+    "codeSampleAria": "Una query TugQL che fa passare le sue righe attraverso due pipe",
+    "rule": "Tutto ciò che sta tra le parentesi viene delegato al database come sempre. Tutto ciò che segue la barra verticale vede l'output della pipe, e lo schema di output che essa dichiara definisce le colonne.",
+    "cards": [
+      {
+        "title": "TugQL resta piccolo",
+        "body": "Nessuno zoo di funzioni integrate. Il linguaggio mantiene il suo nucleo portabile; tutto il resto è una pipe."
+      },
+      {
+        "title": "Un nome, una versione, un contratto",
+        "body": "Ogni estensione è una pipe con un nome, bloccata per versione e integrità, con un contratto dichiarato per input, output e parametri."
+      },
+      {
+        "title": "Una pipe, tanti usi",
+        "body": "La stessa pipe si esegue da una query, dalla riga di comando, via HTTP o in una pipeline visuale. Non la riscrivi per ogni strumento."
+      }
+    ],
+    "noteTitle": "Estensione proposta, non rilasciata.",
+    "noteText": "Le pipe sono in sviluppo e la sintassi può cambiare. Una query che usa le pipe si esegue solo dove un host fornisce un esecutore di pipe; altrove viene rifiutata.",
+    "ctaOpenFlange": "Le pipe sono uno standard aperto: OpenFlange",
+    "ctaDataTug": "DataTug: il primo host, in sviluppo"
   },
   "datatug": {
     "eyebrow": "Utilizzato nello sviluppo del prodotto",

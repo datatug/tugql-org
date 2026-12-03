@@ -13,6 +13,7 @@
     "scope": "Escopo",
     "stack": "Stack",
     "implementations": "Implementações",
+    "pipes": "Pipes",
     "star": "Star"
   },
   "hero": {
@@ -163,6 +164,35 @@
         "url": "https://github.com/dal-go/dalgo/tree/main/tugql"
       }
     ]
+  },
+  "pipes": {
+    "eyebrow": "07 — pipes",
+    "status": "Proposta · em desenvolvimento",
+    "title": "Uma linguagem de consulta não consegue fazer tudo — e nem deveria.",
+    "kicker": "Estatística em R, mascarar um e-mail, chamar um modelo: até agora isso significava exportar linhas e escrever código de cola. Um pipe faz esse trabalho dentro da consulta.",
+    "inLabel": "Linhas no banco de dados",
+    "queryLabel": "A consulta",
+    "outLabel": "Linhas retornadas",
+    "codeSampleAria": "Uma consulta TugQL que envia suas linhas por dois pipes",
+    "rule": "Tudo o que está dentro dos parênteses é delegado ao banco de dados, como sempre. Tudo o que vem depois da barra vertical enxerga a saída do pipe, e o esquema de saída que ele declara define as colunas.",
+    "cards": [
+      {
+        "title": "TugQL continua pequeno",
+        "body": "Sem um zoológico de funções embutidas. A linguagem mantém seu núcleo portátil; todo o resto é um pipe."
+      },
+      {
+        "title": "Nome, versão e contrato",
+        "body": "Cada extensão é um pipe nomeado, fixado por versão e integridade, com um contrato declarado para entradas, saídas e parâmetros."
+      },
+      {
+        "title": "Um pipe, muitos usos",
+        "body": "O mesmo pipe roda a partir de uma consulta, da linha de comando, de HTTP ou de um pipeline visual. Você não o reescreve para cada ferramenta."
+      }
+    ],
+    "noteTitle": "Extensão proposta, ainda não lançada.",
+    "noteText": "Os pipes estão em desenvolvimento e a sintaxe pode mudar. Uma consulta que usa pipes só roda onde um host fornece um executor de pipes; em qualquer outro lugar ela é recusada.",
+    "ctaOpenFlange": "Pipes são um padrão aberto: OpenFlange",
+    "ctaDataTug": "DataTug: o primeiro host, em desenvolvimento"
   },
   "datatug": {
     "eyebrow": "Usado no desenvolvimento de produtos",
