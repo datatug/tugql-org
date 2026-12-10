@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: '26.14.0'
+          node-version: '26.15.0'
       - name: Build site assets
         run: npm run build
       - name: Test assets-only site config
@@ -94,7 +94,7 @@ jobs:
       # No checkout or project dependency installation: deploy this run's bytes.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: '26.14.0'
+          node-version: '26.15.0'
       - name: Download this run's deployment artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
