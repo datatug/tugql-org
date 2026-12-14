@@ -1,5 +1,7 @@
 # TugQL and QueryDock search audit
 
+> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, founder Person markup (`@id` `https://trakhimenok.com/#person`), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns the audits of tugql.org, querydock.run and dalgo.io. Reconciled 2026-12-14.
+
 Checked 10 November 2026. This report distinguishes live HTTP observations from files built in open pull requests. None of the PRs below was deployed by this audit, so the built pages and headers are **not** a live after result.
 
 ## Live before check and built candidate
@@ -27,6 +29,16 @@ QueryDock's localized SQL run routes rely on JavaScript for editing and executio
 - Relevant GitHub topics were added and verified on `tugql/tugql`, `datatug/tugql-org`, `datatug/querydock-run`, `dal-go/dalgo`, `dal-go/dalgo-js` and `datatug/datatug-cli`.
 
 The local TugQL build and 32 site tests passed on the latest page PR. QueryDock PR #35 passed Astro check and 25 tests; PR #36 passed Astro check and 26 tests. DALgo site rendering and 33 Python tests passed. Independent read-only reviews found and then verified fixes for the material copy and schema issues. These are local/source checks, **not** exact-head CI, deployment or live acceptance.
+
+## Ecosystem alignment (added 2026-12-14)
+
+The audit above is unchanged and dated 10 November 2026. These notes tie it to the parent strategy.
+
+- **Owner pages.** QueryDock owns "run SQL in the browser, no install" and "SQL playground" ([parent section 3 and 4](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md)). Its `/en/examples/chinook/` page answers that search only; the Chinook download belongs to DemoDB (chinook.demodb.dev) and the data model to the MeaningGraph registry page, and the page links to them rather than copying them. As of 2026-12-14 the live page returns 200 and links chinook.demodb.dev; it does not yet link the MeaningGraph Chinook model page (a copy change for the QueryDock owner, not made here). "Learn SQL with a sample database" belongs to the datatug.app learn lessons. The suggested next pages below (PostgreSQL/PGlite, DuckDB CSV) each need a named owner page before they are written; per-engine downloads belong to DemoDB, QueryDock owns the playground angle. dalgo.io owns "database abstraction layer for Go".
+- **Generated pages (parent rule 9).** The 14 localized tech-stack pages and 14 localized homepages in the TugQL sitemap, and any further generated docs pages, are indexable only if they carry content a reader can't get from the sibling pages; otherwise noindex and out of sitemaps. This audit did not test that; it is a check for the weekly review.
+- **AI crawlers and llms.txt.** AI crawlers are allowed everywhere (founder ruling 2026-12-14). As of 2026-12-14 tugql.org/robots.txt allows all crawlers and names the AI crawlers explicitly, and both tugql.org/llms.txt and querydock.run/llms.txt return 200.
+- **Reviews.** The Monday ecosystem weekly review (backstage `seo/weekly-review.md`, notes in `seo/reviews/`) covers these sites, including PageSpeed and CrUX; the manual Core Web Vitals check in the TODOs is an extra. Volumes and ranks come from DataForSEO (approved 2026-12-13); until its account exists, volumes are estimates.
+- **Time-bound facts above (as of 10 November 2026).** Open-PR statuses, URL counts and the Cloudflare rule were observed then. As of 2026-12-14 the QueryDock Chinook page and `https://tugql.org/docs/getting-started/` return 200 and the QueryDock sitemap index lists one child sitemap; PR merge state was not re-checked.
 
 ## Remaining TODOs
 
