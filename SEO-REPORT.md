@@ -1,6 +1,6 @@
 # TugQL and QueryDock search audit
 
-> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, founder Person markup (`@id` `https://trakhimenok.com/#person`), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns the audits of tugql.org, querydock.run and dalgo.io. Reconciled 2026-12-14.
+> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, structured data naming Sneat Co. as creator and publisher, with no founder name, link or Person markup (founder ruling 2026-12-14), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns the audits of tugql.org, querydock.run and dalgo.io. Reconciled 2026-12-14.
 
 Checked 10 November 2026. This report distinguishes live HTTP observations from files built in open pull requests. None of the PRs below was deployed by this audit, so the built pages and headers are **not** a live after result.
 
