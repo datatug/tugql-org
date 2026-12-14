@@ -14,8 +14,10 @@ on:
     paths:
       - '.github/workflows/site-deploy.yml'
       # "build" is a required check, so a pull request that changes only the
-      # Renovate config must run it too, or it can never merge.
+      # Renovate config or a root Markdown file (README, DEPLOY, SEO-REPORT)
+      # must run it too, or it can never merge.
       - 'renovate.json'
+      - '*.md'
       - 'wrangler.jsonc'
       - 'public/**'
       - 'test/**'
