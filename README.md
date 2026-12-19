@@ -17,7 +17,7 @@ The site is served by an assets-only Cloudflare Worker with static assets in `pu
 
 ## Localization (i18n)
 
-The website is localized into 10 major languages following the [specscore.md design principles](https://github.com/specscore/specscore):
+The website is localized into 10 major languages following the [specscore.org design principles](https://github.com/specscore/specscore):
 - Native-language labels only (no flag emoji).
 - Header language dropdown and full-width footer language tabs with crawler-discoverable `<a hreflang>` DOM links.
 - Canonical URLs, per-locale alternate links, and complete XML sitemap with hreflang alternates.
