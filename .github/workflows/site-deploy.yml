@@ -13,6 +13,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/site-deploy.yml'
+      - '.github/workflows/renovate-copilot-fix.yml'
       # "build" is a required check, so a pull request that changes only the
       # Renovate config or a root Markdown file (README, DEPLOY, SEO-REPORT)
       # must run it too, or it can never merge.
