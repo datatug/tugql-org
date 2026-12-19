@@ -1,5 +1,5 @@
 // Single source of truth for the locales supported by TugQL.org.
-// Follows specscore.md design principles:
+// Follows specscore.org design principles:
 // - Native-language labels only (no flag emoji)
 // - Real DOM links with hreflang and lang attributes
 // - Canonical routing with x-default and per-locale alternates
